@@ -188,33 +188,76 @@
   white-space: nowrap;
 }
 
-/* ---------- 6. The video player ----------
-   One frame size, used on every player slide, so the picture does not jump as
-   the class moves through the tasks. */
-.reveal .video-frame {
-  position: relative;
+/* ---------- 6. The tape player ----------
+   The lesson was rebuilt as audio on 2026-12-01. The Nat Geo cut carried heavy
+   accents and a soundtrack that competed with the listening task, so the class
+   now hears four clean voices and nothing else. One file, audio/tape.mp3, and
+   each slide plays a measured segment of it. */
+.reveal .player {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "button title"
+    "button clock"
+    "bar bar";
+  align-items: center;
+  gap: 4px 26px;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
+  padding: 26px 30px;
+  background: #FFFFFF;
   border: 1px solid var(--card-border);
   border-radius: var(--box-radius);
+}
+.reveal .player audio { display: none; }
+.reveal .player-btn {
+  grid-area: button;
+  min-width: 168px;
+  padding: 18px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary-color);
+  color: #FFFFFF;
+  font-family: var(--body-font);
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.reveal .player-btn:hover { background: var(--maroon-30); }
+.reveal .player-btn:focus-visible { outline: 4px solid var(--outline); outline-offset: 4px; }
+.reveal .player-title {
+  grid-area: title;
+  margin: 0;
+  font-size: 30pt;
+  font-weight: 700;
+  color: var(--text-color);
+}
+.reveal .player-clock {
+  grid-area: clock;
+  margin: 0;
+  font-size: 24pt;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-color);
+}
+.reveal .player-bar {
+  grid-area: bar;
+  margin-top: 20px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--neutral-94);
   overflow: hidden;
 }
-.reveal .video-frame iframe {
+.reveal .player-fill {
   display: block;
-  width: 100%;
+  width: 0;
   height: 100%;
-  border: 0;
+  background: var(--primary-color);
 }
-.reveal .video-wide {
+.reveal .player-wide {
   align-self: center;
-  width: 860px;
+  width: 760px;
   max-width: 100%;
-}
-.reveal .video-link {
-  margin: 10px 0 0 0;
-  font-size: 18pt;
-  color: var(--muted-color);
 }
 
 /* The instructions on the left, the player on the right. The player column is

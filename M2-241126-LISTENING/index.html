@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>M2 Listening — Human-like robots</title>
 
-  <!-- Vendored assets: this deck needs no network to render except the video -->
+  <!-- Vendored assets: this deck needs no network at all. The tape is a local
+       mp3 in audio/, not a remote embed. -->
   <link rel="stylesheet" href="vendor/reveal/reset.css">
   <link rel="stylesheet" href="vendor/reveal/reveal.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
@@ -224,7 +225,7 @@
            10. BREAK
            ============================================================ -->
       <section id="break-fit" class="break" data-background-color="#7A2D34" data-transition="zoom">
-        <h2>How does the video fit together?</h2>
+        <h2>How does the tape fit together?</h2>
       </section>
 
       <!-- ============================================================
@@ -234,7 +235,7 @@
         <p class="chip">Task 2</p>
         <h2>Put the seven sentences in order</h2>
         <div class="content">
-          <p class="lede">We are about to watch a National Geographic video about scientists who are building androids with human expressions. The video is at high B1 level.</p>
+          <p class="lede">We are about to listen to a tape about scientists who are building androids with human expressions. The tape is at high B1 level.</p>
           <div class="task-box">
             <p class="task-label">On your worksheet</p>
             <p class="task-line">The seven sentences are out of order. Number them in the correct order as you listen.</p>
@@ -244,15 +245,16 @@
       </section>
 
       <!-- 12 -->
-      <section id="video" data-transition="slide">
-        <h2>Watch</h2>
+      <section id="tape" data-transition="slide">
+        <h2>Listen</h2>
         <div class="content">
-          <div class="video-frame video-wide">
-            <iframe data-video="https://www.youtube.com/embed/axPMH2V-De0?rel=0"
-                    title="How facial expressions help robots communicate with us"
-                    allowfullscreen allow="encrypted-media"></iframe>
+          <div class="player player-wide" data-start="0" data-end="269.59">
+            <audio preload="metadata" src="audio/tape.mp3"></audio>
+            <button class="player-btn" type="button">Play</button>
+            <p class="player-title">The whole tape</p>
+            <p class="player-clock"><span class="player-now">0:00</span> / 4:29</p>
+            <div class="player-bar"><span class="player-fill"></span></div>
           </div>
-          <p class="video-link"><a href="https://www.youtube.com/watch?v=axPMH2V-De0" target="_blank" rel="noopener">Open in YouTube</a></p>
         </div>
       </section>
 
@@ -327,21 +329,22 @@
         <h2>Five missing words</h2>
         <div class="content task-grid">
           <div>
-            <p class="lede">Here is a summary of the first part of the video.</p>
+            <p class="lede">Here is a summary of the first part of the tape.</p>
             <div class="task-box">
               <p class="task-label">On your worksheet</p>
               <p class="task-line">Before we listen, guess what the five missing words will be.</p>
-              <p class="task-line">Then watch and complete the summary.</p>
+              <p class="task-line">Then listen and complete the summary.</p>
               <p class="task-line">We will hear the tape once. If it is hard, follow the transcript as you listen.</p>
             </div>
           </div>
           <div>
-            <div class="video-frame">
-              <iframe data-video="https://www.youtube.com/embed/axPMH2V-De0?start=0&amp;end=125&amp;rel=0"
-                      title="Part 1 of the video, 0:00 to 2:05"
-                      allowfullscreen allow="encrypted-media"></iframe>
+            <div class="player" data-start="0" data-end="117.3">
+              <audio preload="metadata" src="audio/tape.mp3"></audio>
+              <button class="player-btn" type="button">Play</button>
+              <p class="player-title">Part 1</p>
+              <p class="player-clock"><span class="player-now">0:00</span> / 1:57</p>
+              <div class="player-bar"><span class="player-fill"></span></div>
             </div>
-            <p class="video-link">The tape runs from 0:00 to 2:05.</p>
           </div>
         </div>
       </section>
@@ -399,29 +402,30 @@
             <div class="task-box">
               <p class="task-label">In your notebook</p>
               <p class="task-line">Before you listen, guess. Is each statement TRUE, FALSE or NOT GIVEN?</p>
-              <p class="task-line">Then watch the next part and check.</p>
+              <p class="task-line">Then listen to the next part and check.</p>
             </div>
           </div>
           <div>
-            <div class="video-frame">
-              <iframe data-video="https://www.youtube.com/embed/axPMH2V-De0?start=131&amp;end=274&amp;rel=0"
-                      title="Part 2 of the video, 2:11 to 4:34"
-                      allowfullscreen allow="encrypted-media"></iframe>
+            <div class="player" data-start="118.05" data-end="215.63">
+              <audio preload="metadata" src="audio/tape.mp3"></audio>
+              <button class="player-btn" type="button">Play</button>
+              <p class="player-title">Part 2</p>
+              <p class="player-clock"><span class="player-now">0:00</span> / 3:35</p>
+              <div class="player-bar"><span class="player-fill"></span></div>
             </div>
-            <p class="video-link">The tape runs from 2:11 to 4:34.</p>
           </div>
         </div>
       </section>
 
       <!-- 22 to 26. TASK 4 ANSWERS — one statement a slide, in the order
-           the tape answers them: 2:24, 2:36, 3:04, 3:54, 4:25. -->
+           the tape answers them: 1:58, 2:06, 2:17, 3:00, 3:28. -->
       <section id="task4-answer-1" data-transition="slide">
         <p class="chip">Task 4 &middot; statement 1</p>
         <div class="content">
           <p class="statement">Hiroshi has been developing human-like robots for many years.</p>
           <p class="verdict verdict-ng fragment">NOT GIVEN</p>
           <p class="explain fragment">He says what he is trying to build. He never says how long he has been doing it.</p>
-          <p class="cite">Transcript: 2:24 to 3:45</p>
+          <p class="cite">Transcript: 1:58 to 3:28</p>
         </div>
       </section>
 
@@ -431,7 +435,7 @@
           <p class="statement">Hiroshi is a professor of psychology.</p>
           <p class="verdict verdict-false fragment">FALSE</p>
           <p class="explain fragment">Hiroshi says he is a roboticist. The professor of psychology in this video is David Matsumoto.</p>
-          <p class="cite">Transcript: 2:36, and 0:32</p>
+          <p class="cite">Transcript: 2:06, and 0:22</p>
         </div>
       </section>
 
@@ -441,7 +445,7 @@
           <p class="statement">The direction a robot looks in is important to Hiroshi.</p>
           <p class="verdict verdict-true fragment">TRUE</p>
           <p class="explain fragment">He says facial expressions, and control of where the robot looks (gazing control), are the first things a robot needs.</p>
-          <p class="cite">Transcript: 3:04 to 3:11</p>
+          <p class="cite">Transcript: 2:17 to 2:34</p>
         </div>
       </section>
 
@@ -451,7 +455,7 @@
           <p class="statement">Erica can have a natural conversation with visitors.</p>
           <p class="verdict verdict-true fragment">TRUE</p>
           <p class="explain fragment">Hiroshi says Erica can talk with visitors for five or ten minutes, and it sounds natural.</p>
-          <p class="cite">Transcript: 3:54 to 4:00</p>
+          <p class="cite">Transcript: 3:00 to 3:27</p>
         </div>
       </section>
 
@@ -461,7 +465,7 @@
           <p class="statement">Erica understands every language she hears.</p>
           <p class="verdict verdict-false fragment">FALSE</p>
           <p class="explain fragment">Hiroshi says androids can exchange facial expressions even when the android does not understand the language.</p>
-          <p class="cite">Transcript: 4:25 to 4:33</p>
+          <p class="cite">Transcript: 3:28</p>
         </div>
       </section>
 
@@ -511,12 +515,13 @@
             </div>
           </div>
           <div>
-            <div class="video-frame">
-              <iframe data-video="https://www.youtube.com/embed/axPMH2V-De0?start=274&amp;rel=0"
-                      title="Part 3 of the video, 4:34 to the end"
-                      allowfullscreen allow="encrypted-media"></iframe>
+            <div class="player" data-start="216.38" data-end="268.79">
+              <audio preload="metadata" src="audio/tape.mp3"></audio>
+              <button class="player-btn" type="button">Play</button>
+              <p class="player-title">Part 3</p>
+              <p class="player-clock"><span class="player-now">0:00</span> / 4:28</p>
+              <div class="player-bar"><span class="player-fill"></span></div>
             </div>
-            <p class="video-link">The tape runs from 4:34 to the end.</p>
             <div class="timer timer-pill" data-timer-seconds="60" data-timer-label="thinking time"></div>
           </div>
         </div>
@@ -658,26 +663,65 @@
       autoAnimateEasing: 'ease-in-out'
     });
 
-    /* The two YouTube frames are loaded only while their slide is on screen and
-       set back to about:blank when it is left. A deck that embeds three players
-       otherwise loads three players at once, which is three sets of requests
-       and three sets of cookies for a class that can only watch one. */
+    /* THE TAPE PLAYER. Every player plays a measured segment of the one local
+       file, audio/tape.mp3: data-start and data-end are seconds into that file,
+       so a slide cannot drift away from the transcript. One player runs at a
+       time, and leaving a slide stops it — the class listens to one thing. */
     (function () {
-      function loadCurrentVideo() {
-        var current = Reveal.getCurrentSlide();
-        Reveal.getSlides().forEach(function (slide) {
-          slide.querySelectorAll('iframe[data-video]').forEach(function (frame) {
-            var wanted = frame.getAttribute('data-video');
-            if (slide === current) {
-              if (frame.getAttribute('src') !== wanted) frame.setAttribute('src', wanted);
-            } else if (frame.getAttribute('src') && frame.getAttribute('src') !== 'about:blank') {
-              frame.setAttribute('src', 'about:blank');
-            }
-          });
-        });
+      var players = Array.prototype.slice.call(document.querySelectorAll('.player'));
+
+      function fmt(seconds) {
+        var whole = Math.max(0, Math.floor(seconds));
+        return Math.floor(whole / 60) + ':' + ('0' + (whole % 60)).slice(-2);
       }
-      Reveal.on('ready', loadCurrentVideo);
-      Reveal.on('slidechanged', loadCurrentVideo);
+
+      players.forEach(function (player) {
+        var audio = player.querySelector('audio');
+        var button = player.querySelector('.player-btn');
+        var clock = player.querySelector('.player-now');
+        var fill = player.querySelector('.player-fill');
+        var start = Number.parseFloat(player.getAttribute('data-start')) || 0;
+        var end = Number.parseFloat(player.getAttribute('data-end')) || 0;
+
+        function paint() {
+          if (clock) clock.textContent = fmt(audio.currentTime - start);
+          if (fill) fill.style.width = Math.min(100, Math.max(0, ((audio.currentTime - start) / Math.max(0.001, end - start)) * 100)) + '%';
+        }
+
+        player.resetTape = function () {
+          audio.pause();
+          try { audio.currentTime = start; } catch (error) { /* not seekable yet */ }
+          paint();
+        };
+
+        button.addEventListener('click', function () {
+          if (!audio.paused) { audio.pause(); return; }
+          players.forEach(function (other) {
+            if (other !== player && other.resetTape) other.resetTape();
+          });
+          if (audio.currentTime < start || (end && audio.currentTime >= end)) {
+            try { audio.currentTime = start; } catch (error) { /* not seekable yet */ }
+          }
+          var started = audio.play();
+          if (started && started.catch) started.catch(function () { button.textContent = 'Play'; });
+        });
+
+        audio.addEventListener('play', function () { button.textContent = 'Pause'; });
+        audio.addEventListener('pause', function () { button.textContent = 'Play'; });
+        audio.addEventListener('ended', function () { player.resetTape(); });
+        audio.addEventListener('timeupdate', function () {
+          if (end && audio.currentTime >= end) { player.resetTape(); return; }
+          paint();
+        });
+
+        paint();
+      });
+
+      Reveal.on('slidechanged', function () {
+        players.forEach(function (player) {
+          if (!player.closest('section.present') && player.resetTape) player.resetTape();
+        });
+      });
     }());
   </script>
 </body>
