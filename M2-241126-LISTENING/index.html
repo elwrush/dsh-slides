@@ -410,7 +410,7 @@
               <audio preload="metadata" src="audio/tape.mp3"></audio>
               <button class="player-btn" type="button">Play</button>
               <p class="player-title">Part 2</p>
-              <p class="player-clock"><span class="player-now">0:00</span> / 3:35</p>
+              <p class="player-clock"><span class="player-now">1:58</span> / 3:35</p>
               <div class="player-bar"><span class="player-fill"></span></div>
             </div>
           </div>
@@ -519,7 +519,7 @@
               <audio preload="metadata" src="audio/tape.mp3"></audio>
               <button class="player-btn" type="button">Play</button>
               <p class="player-title">Part 3</p>
-              <p class="player-clock"><span class="player-now">0:00</span> / 4:28</p>
+              <p class="player-clock"><span class="player-now">3:36</span> / 4:28</p>
               <div class="player-bar"><span class="player-fill"></span></div>
             </div>
             <div class="timer timer-pill" data-timer-seconds="60" data-timer-label="thinking time"></div>
@@ -684,7 +684,10 @@
         var end = Number.parseFloat(player.getAttribute('data-end')) || 0;
 
         function paint() {
-          if (clock) clock.textContent = fmt(audio.currentTime - start);
+          /* ABSOLUTE tape time, not time into the clip. Part 2 runs 1:58 to 3:35,
+             and a clip-relative counter next to an absolute total read "0:00 / 3:35"
+             — two clocks in one line. The bar stays relative to the clip. */
+          if (clock) clock.textContent = fmt(audio.currentTime);
           if (fill) fill.style.width = Math.min(100, Math.max(0, ((audio.currentTime - start) / Math.max(0.001, end - start)) * 100)) + '%';
         }
 
@@ -706,6 +709,14 @@
           if (started && started.catch) started.catch(function () { button.textContent = 'Play'; });
         });
 
+        /* Park the element at the start of its segment, so a part that begins at
+           1:58 reads 1:58 before anyone presses Play. */
+        audio.addEventListener('loadedmetadata', function () {
+          if (audio.paused && audio.currentTime < start) {
+            try { audio.currentTime = start; } catch (error) { /* not seekable yet */ }
+          }
+          paint();
+        });
         audio.addEventListener('play', function () { button.textContent = 'Pause'; });
         audio.addEventListener('pause', function () { button.textContent = 'Play'; });
         audio.addEventListener('ended', function () { player.resetTape(); });
