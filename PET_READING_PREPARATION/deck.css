@@ -1,0 +1,461 @@
+/* ============================================================
+   DECK-ONLY COMPONENTS — PET-READING-PREP
+
+   styles.css belongs to the scaffold and a re-scaffold overwrites it, so
+   every component this deck invents lives here. Linked AFTER styles.css.
+
+   EVERY RULE IS PREFIXED `.reveal`. styles.css sets
+   `.reveal p, .reveal li { font-size: 24pt }` at (0,1,1), which beats a bare
+   class selector at (0,1,0), so an unprefixed rule on a <p> is silently dead.
+
+   TYPE ROLES — 24 body · 30 emphasis · 36 slide title and a part's name ·
+   56 cover title and break heading. Four roles, each at least 17% from its
+   neighbour, so no two read as an accident.
+   ============================================================ */
+
+/* ---------- 1. The cover: the picture, then the picture under the type ----------
+   Two slides: the first carries no word at all, so the classroom is read
+   before anything covers it. The second repeats it under a caption band that
+   fades up out of the desks rather than cutting across them.
+
+   The art is 1376x768, which is 1.79 against the stage's 1.78, so `cover`
+   crops well under one percent and the whole classroom survives. */
+.reveal #cover-art {
+  padding: 0 !important;
+}
+.reveal #cover-text {
+  padding: 0 !important;
+}
+.reveal #cover-art .cover-plate,
+.reveal #cover-text .cover-plate {
+  position: absolute;
+  inset: 0;
+}
+.reveal #cover-art .cover-plate img,
+.reveal #cover-text .cover-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.reveal #cover-text .caption-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 30px 60px 24px 60px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 248, 247, 0) 0%,
+    rgba(255, 248, 247, 0.88) 24%,
+    rgba(255, 248, 247, 0.98) 44%,
+    rgba(255, 248, 247, 0.98) 100%
+  );
+}
+.reveal #cover-text h1 {
+  margin: 0;
+  font-size: 56pt;
+  line-height: 1.06;
+  color: var(--accent-text-color);
+}
+.reveal #cover-text .cover-kicker {
+  display: block;
+  margin: 0 0 8px 0;
+  font-family: var(--body-font);
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--maroon-40);
+}
+
+/* ---------- 2. A break is one line of maroon ----------
+   56pt, the same rung as the cover, because a break and a cover do the same
+   job: they stop the room and name what comes next. The field is maroon-30
+   (#7A2D34), the house field for a transition, painted on the viewport too or
+   a 16:9 slide in a taller window shows cream bands above and below every
+   break. No sub-line: the heading is the whole slide. */
+.reveal .slides section.break {
+  background: var(--maroon-30);
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center;
+}
+.reveal .slides section.break h2 {
+  margin: 0;
+  font-size: 56pt;
+  line-height: 1.12;
+  color: #FFFFFF;
+}
+.reveal-viewport.is-break {
+  background-color: var(--maroon-30);
+}
+
+/* ---------- 3. The three harder parts, hardest first ----------
+   A ranked row, not a numbered step. The left column names the RANK in words
+   ("hardest", "second", "third") because a numeral there would sit beside a
+   part number and be read as one: "1  Part 4" is not a sentence anyone
+   should have to parse. */
+.reveal .rank-row {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 12px 24px;
+  margin-bottom: 12px;
+  border-radius: var(--box-radius);
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-left: 6px solid var(--neutral-90);
+}
+.reveal .rank-row:last-child {
+  margin-bottom: 0;
+}
+.reveal .rank-row-first {
+  background: var(--maroon-95);
+  border-left-color: var(--primary-color);
+}
+.reveal .rank-tag {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+}
+.reveal .rank-row-first .rank-tag {
+  color: var(--accent-text-color);
+}
+.reveal .rank-name {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 36pt;
+  line-height: 1.1;
+  color: var(--text-color);
+}
+
+/* ---------- 4. Content sits centred ----------
+   These slides are short by design: four or five lines on a stage. Pinned to
+   the top they leave the bottom third empty and look unfinished. */
+.reveal .slides section > .content {
+  justify-content: center;
+}
+
+/* A mouthful of space under a paragraph is body copy here, not a citation
+   slot, so it stays at the body size the rest of the slide uses. */
+.reveal .slides section > .footnote {
+  font-size: 24pt;
+  line-height: 1.2;
+}
+
+/* ---------- 5. The blunt claim ----------
+   "Strategies don't really help much." is the one line on its slide the
+   teacher is arguing with himself about, so it takes the maroon edge. */
+.reveal .beat p {
+  margin: 0;
+  font-size: 30pt;
+  line-height: 1.25;
+  color: var(--text-color);
+}
+
+/* ---------- 6. The vendored reset leaves <i> upright ----------
+   Every icon in this deck is an <i>, so the reset makes both elements roman.
+   A word that must print in italic says so here. */
+.reveal em {
+  font-style: italic;
+}
+
+/* ---------- 7. A numbered method ----------
+   One row per step, a filled circle carrying the number. The circle is 48px
+   inside a 56px column so a numbered row and an unnumbered one line up. */
+.reveal .step-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--card-border);
+}
+.reveal .step-row:last-child {
+  border-bottom: 1px solid var(--card-border);
+}
+.reveal .step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: var(--maroon-100);
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1;
+}
+.reveal .step-row p {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.25;
+}
+
+/* ---------- 8. A label naming which question this is ----------
+   Blue rather than maroon: maroon already marks the method and the answer, so
+   a question number has to be a third thing. */
+.reveal .chip-question {
+  align-self: flex-start;
+  margin: 0 0 10px 0;
+  padding: 4px 16px;
+  border-radius: var(--box-radius);
+  background: var(--blue-90);
+  border: 1px solid var(--blue-80);
+  color: var(--blue-20);
+  font-size: 24pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- 9. The sentence that fills the gap ----------
+   The answer itself, given the weight of a quotation: 30pt on a maroon edge,
+   which is the one treatment on that slide the eye lands on first. */
+.reveal .answer-card {
+  margin: 0;
+  padding: 16px 24px;
+  background: var(--maroon-95);
+  border: 1px solid var(--card-border);
+  border-left: 6px solid var(--primary-color);
+  border-radius: var(--box-radius);
+}
+.reveal .answer-card p {
+  margin: 0;
+  font-size: 30pt;
+  line-height: 1.25;
+}
+
+/* ---------- 10. A question the slide is about to answer ----------
+   "Why?" and "What fits?" are asked before the answer arrives, so they are
+   set as a cue rather than run into the paragraph. */
+.reveal .cue {
+  margin: 20px 0 8px 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent-text-color);
+}
+
+/* ---------- 11. The sentence before and the sentence after ----------
+   Two rows, labelled, in the order the text runs. The label column is fixed
+   so the two texts share one left edge and can be read against each other. */
+.reveal .pair-row {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 22px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--card-border);
+}
+.reveal .pair-row-last {
+  border-bottom: 1px solid var(--card-border);
+}
+.reveal .pair-label {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+}
+.reveal .pair-text {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.3;
+}
+
+/* ---------- 12. A box for every slide where the class acts ----------
+   The label names the mode, so nobody reaches for a pen when the task is
+   spoken, or speaks when it is written. */
+.reveal .task-box {
+  margin-top: 18px;
+  padding: 14px 24px 16px 24px;
+  background: var(--maroon-95);
+  border: 1px solid var(--card-border);
+  border-left: 6px solid var(--primary-color);
+  border-radius: var(--box-radius);
+}
+.reveal .task-label {
+  margin: 0 0 8px 0;
+  font-size: 24pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text-color);
+}
+.reveal .task-line {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.25;
+}
+
+/* ---------- 13. The clock beside the task ----------
+   The readout is 100pt with `min-width: 3em`, so the component needs about
+   454px before its own padding: a narrower column makes it overflow sideways
+   into the text rather than shrink. Size the column to the clock. */
+.reveal .run-grid {
+  display: grid;
+  grid-template-columns: 1fr 470px;
+  gap: 34px;
+  align-items: start;
+  margin-top: 10px;
+}
+.reveal .run-grid .task-box {
+  margin-top: 0;
+}
+
+/* ---------- 14. An answer line: the gap, the letter, the sentence ----------
+   The letter is the thing the class is marking themselves against, so it is
+   set in the heading face at the emphasis size. */
+.reveal .key-row {
+  display: grid;
+  grid-template-columns: 96px 56px 1fr;
+  gap: 20px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--card-border);
+}
+.reveal .key-row:last-child {
+  border-bottom: 1px solid var(--card-border);
+}
+.reveal .key-gap {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted-color);
+}
+.reveal .key-letter {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 30pt;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent-text-color);
+}
+.reveal .key-text {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.25;
+}
+
+/* A Part 6 answer is a word, not a letter, so the middle column has to be wide
+   enough for "what" at 30pt. Same rows, different column. */
+.reveal .key-row-word {
+  grid-template-columns: 96px 170px 1fr;
+}
+
+/* ---------- 15. A gap, as the paper prints one ----------
+   The number stays maroon because it is the thing the class is being told to
+   look at; the dots stay muted so they read as absence rather than content. */
+.reveal .gap-num {
+  font-weight: 600;
+  color: var(--accent-text-color);
+}
+.reveal .gap-dots {
+  color: var(--muted-color);
+  letter-spacing: 0.08em;
+}
+
+/* The word that was put in, so a completed sentence still shows where the gap
+   was. Maroon and heavy, the same treatment as the answer itself. */
+.reveal .ins {
+  font-weight: 600;
+  color: var(--accent-text-color);
+}
+
+/* ---------- 16. The papers set for the practice test ----------
+   The part number holds a fixed column so the three titles start on one edge.
+   130px, not 230px: the titles are long and the clock beside them is already
+   taking 470px of the slide. */
+.reveal .test-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 18px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-top: 1px solid var(--card-border);
+}
+.reveal .test-row:last-of-type {
+  border-bottom: 1px solid var(--card-border);
+}
+.reveal .test-label {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--accent-text-color);
+}
+.reveal .test-name {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.25;
+}
+
+/* ---------- 17. An answer key, nothing else ----------
+   These three slides answer "did I get it?" and nothing more, so the key is
+   a grid of cells rather than the explanatory rows used during teaching. The
+   letter is the largest thing in the cell by a clear margin. */
+.reveal .key-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 6px;
+}
+.reveal .key-grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.reveal .key-grid-6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+/* Six WORD answers do not fit six across: "although" at 36pt needs more room
+   than a sixth of the slide. Three across, two rows. */
+.reveal .key-grid-6w {
+  grid-template-columns: repeat(3, 1fr);
+}
+.reveal .key-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px 18px;
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+}
+.reveal .key-cell-num {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--muted-color);
+}
+.reveal .key-cell-ans {
+  margin: 8px 0 0 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 36pt;
+  line-height: 1.05;
+  color: var(--accent-text-color);
+}
+.reveal .key-cell-note {
+  margin: 6px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.2;
+  color: var(--muted-color);
+}
