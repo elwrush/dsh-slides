@@ -240,18 +240,54 @@
   font-variant-numeric: tabular-nums;
   color: var(--muted-color);
 }
+/* A SCRUBBER, not a progress bar. The visible track stays 10px, but the
+   control is 26px deep so it can be hit with a mouse or a finger, and the
+   knob shows where the playhead is. `touch-action: none` is what lets a
+   finger drag it instead of scrolling the slide. */
 .reveal .player-bar {
   grid-area: bar;
-  margin-top: 20px;
+  margin-top: 14px;
+  padding: 8px 0;
+  cursor: pointer;
+  touch-action: none;
+  border-radius: 999px;
+}
+.reveal .player-bar:focus-visible {
+  outline: 4px solid var(--outline);
+  outline-offset: 4px;
+}
+/* A mouse or a finger does not get the ring: the bar takes focus on pointerdown so
+   the arrow keys work afterwards, and Chromium treats that as focus-visible. */
+.reveal .player-bar.is-pointer:focus-visible {
+  outline: none;
+}
+.reveal .player-track {
+  display: block;
+  position: relative;
   height: 10px;
   border-radius: 999px;
   background: var(--neutral-94);
-  overflow: hidden;
 }
 .reveal .player-fill {
-  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
   width: 0;
   height: 100%;
+  border-radius: 999px;
+  background: var(--primary-color);
+}
+.reveal .player-fill::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  box-sizing: border-box;
+  border: 3px solid #FFFFFF;
+  border-radius: 50%;
   background: var(--primary-color);
 }
 .reveal .player-wide {
