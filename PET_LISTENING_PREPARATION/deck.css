@@ -661,3 +661,8 @@
   font-weight: 600;
   color: var(--accent-text-color);
 }
+
+
+/* The one link in the deck: the study page. Same maroon as every other accent,
+   underlined so it reads as a link and not as emphasis. */
+.reveal a { color: var(--accent-text-color); text-underline-offset: 3px; }
