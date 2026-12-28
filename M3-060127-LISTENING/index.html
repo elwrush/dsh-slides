@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A victory for Thai people</title>
+
+  <!-- Vendored assets: this deck needs no network to render -->
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="deck.css">
+
+  <!-- Chart.js for data visualization -->
+  <script src="vendor/chartjs/chart.umd.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- 1. Cover -->
+      <section id="cover" data-transition="fade">
+        <div class="cover-plate">
+          <img src="img/banner.png" alt="A black-and-white line drawing of Weenarin Lulitanonda on the right, with a crowd of Thai people behind her holding CLEAN AIR ACT signs, banners and a kite. Bangkok landmarks and a bright sky fill the background.">
+        </div>
+        <div class="caption-band">
+          <h1><span class="cover-kicker">Clean air in Thailand</span>A victory for Thai people</h1>
+          <p>Let&rsquo;s learn how good laws are passed</p>
+        </div>
+      </section>
+
+      <!-- 2. Today -->
+      <section id="today">
+        <h2>Today</h2>
+        <div class="content">
+          <div class="agenda">
+            <div class="agenda-item">
+              <span class="agenda-icon"><i class="fa-solid fa-scale-balanced"></i></span>
+              <p>Learn how laws are made in Thailand.</p>
+            </div>
+            <div class="agenda-item">
+              <span class="agenda-icon"><i class="fa-solid fa-headphones"></i></span>
+              <p>Listen to one great example.</p>
+            </div>
+            <div class="agenda-item">
+              <span class="agenda-icon"><i class="fa-solid fa-comments"></i></span>
+              <p>Share your opinion.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. What the class already knows -->
+      <section id="think">
+        <h2>What do you know about air pollution in Thailand?</h2>
+        <div class="content">
+          <div class="think-grid">
+            <div class="think-left">
+              <div class="task-box">
+                <p class="task-label">Think&ndash;Pair</p>
+                <p class="task-line">Talk to your partner about one area at a time.</p>
+              </div>
+              <div class="area-grid">
+                <div class="area-card"><p><i class="fa-solid fa-heart-pulse"></i>Mortality</p></div>
+                <div class="area-card"><p><i class="fa-solid fa-wind"></i>Major pollutants</p></div>
+                <div class="area-card"><p><i class="fa-solid fa-globe"></i>International comparisons</p></div>
+                <div class="area-card"><p><i class="fa-solid fa-fire"></i>Causes</p></div>
+              </div>
+            </div>
+            <div class="timer-panel">
+              <div class="timer" data-timer-seconds="120" data-timer-label="two minutes of Think&ndash;Pair"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Mortality -->
+      <section id="mortality">
+        <p class="kicker">Research &middot; Mortality</p>
+        <h2>Air pollution shortens lives in Thailand.</h2>
+        <div class="content">
+          <div class="stat-grid">
+            <div class="stat-card stat-card-primary">
+              <p class="stat-number">32,200</p>
+              <p class="stat-label">people die early each year from air pollution.</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-number">1.8 years</p>
+              <p class="stat-label">of life is lost per person, on average, because of PM2.5.</p>
+            </div>
+          </div>
+        </div>
+        <p class="footnote">Sources: The Guardian, 9 Dec 2026, citing a 2023 study; AQLI, 2025.</p>
+      </section>
+
+      <!-- 5. Major pollutants -->
+      <section id="pollutants">
+        <p class="kicker">Research &middot; Major pollutants</p>
+        <h2>Six pollutants are measured in Thai air.</h2>
+        <div class="content">
+          <div class="pollutant-grid">
+            <div class="pollutant-card pollutant-card-primary">
+              <p class="pollutant-name">PM2.5</p>
+              <p class="pollutant-line">These particles are small enough to reach deep into the lungs.</p>
+            </div>
+            <div class="pollutant-card">
+              <p class="pollutant-name">PM10</p>
+              <p class="pollutant-line">These larger particles irritate the airways.</p>
+            </div>
+            <div class="pollutant-card">
+              <p class="pollutant-name">NO2</p>
+              <p class="pollutant-line">It comes from traffic and power plants. It harms the lungs.</p>
+            </div>
+            <div class="pollutant-card">
+              <p class="pollutant-name">O3</p>
+              <p class="pollutant-line">Ozone forms in sunlight from other gases.</p>
+            </div>
+            <div class="pollutant-card">
+              <p class="pollutant-name">SO2</p>
+              <p class="pollutant-line">It comes from burning coal and oil. It can form acid rain.</p>
+            </div>
+            <div class="pollutant-card">
+              <p class="pollutant-name">CO</p>
+              <p class="pollutant-line">It comes from incomplete burning. It reduces oxygen in the blood.</p>
+            </div>
+          </div>
+        </div>
+        <p class="footnote">Source: WHO Global Air Quality Guidelines, 2021.</p>
+      </section>
+
+      <!-- 6. International comparison -->
+      <section id="comparison">
+        <p class="kicker">Research &middot; International comparison</p>
+        <h2>Thailand&rsquo;s air is very dirty.</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <div class="compare-chart">
+              <p class="compare-caption">Annual average PM2.5, 2025 (&micro;g/m&sup3;). Lower is better.</p>
+              <div class="compare-row">
+                <span class="compare-name">Australia</span>
+                <div class="compare-track"><div class="compare-bar" style="width: 8.8%;"></div></div>
+                <p class="compare-value">4.4</p>
+              </div>
+              <div class="compare-row">
+                <span class="compare-name">WHO guideline</span>
+                <div class="compare-track"><div class="compare-bar" style="width: 10%;"></div></div>
+                <p class="compare-value">5.0</p>
+              </div>
+              <div class="compare-row compare-row-th">
+                <span class="compare-name">Thailand</span>
+                <div class="compare-track"><div class="compare-bar" style="width: 35.6%;"></div></div>
+                <p class="compare-value">17.8</p>
+              </div>
+              <div class="compare-row">
+                <span class="compare-name">Laos</span>
+                <div class="compare-track"><div class="compare-bar" style="width: 45.2%;"></div></div>
+                <p class="compare-value">22.6</p>
+              </div>
+              <div class="compare-row">
+                <span class="compare-name">China</span>
+                <div class="compare-track"><div class="compare-bar" style="width: 59.2%;"></div></div>
+                <p class="compare-value">29.6</p>
+              </div>
+              <div class="compare-row">
+                <span class="compare-name">India</span>
+                <div class="compare-track"><div class="compare-bar" style="width: 97.8%;"></div></div>
+                <p class="compare-value">48.9</p>
+              </div>
+            </div>
+            <div class="compare-callout">
+              <p class="compare-big">3.6&times;</p>
+              <p class="compare-big-label">the WHO annual guideline</p>
+              <p class="compare-rank">Thailand ranked 48th of 143 countries and territories in 2025.</p>
+            </div>
+          </div>
+        </div>
+        <p class="footnote">Source: IQAir, 2025 World Air Quality Report.</p>
+      </section>
+
+      <!-- 7. Causes -->
+      <section id="causes">
+        <h2>The four leading causes</h2>
+        <div class="content">
+          <div class="cause-grid">
+            <div class="cause-card">
+              <p class="cause-head">Farms</p>
+              <p class="cause-line">Farmers burn crop waste after harvest.</p>
+              <p class="cause-line">Most burning is from December to April.</p>
+            </div>
+            <div class="cause-card">
+              <p class="cause-head">Traffic</p>
+              <p class="cause-line">Diesel vehicles release fine particles.</p>
+              <p class="cause-line">Traffic is a major source in Bangkok.</p>
+            </div>
+            <div class="cause-card">
+              <p class="cause-head">Industry</p>
+              <p class="cause-line">Factories and power plants burn fuel.</p>
+              <p class="cause-line">They release NO2 and fine particles.</p>
+            </div>
+            <div class="cause-card">
+              <p class="cause-head">Fires and waste</p>
+              <p class="cause-line">Forest fires and open waste burning release smoke.</p>
+              <p class="cause-line">Smoke also blows in from Myanmar, Laos and Cambodia.</p>
+            </div>
+          </div>
+        </div>
+        <p class="footnote">Sources: Stockholm Environment Institute, 2021; CCAC, 2024; GeoHealth, 2025.</p>
+      </section>
+
+      <!-- 8. The hinge into the short talk -->
+      <section id="laws-break" class="break" data-state="is-break" data-background-color="#98444A" data-transition="zoom">
+        <h2>How laws are made in Thailand</h2>
+      </section>
+
+      <!-- 9. The short talk and its flowchart -->
+      <section id="law-talk">
+        <p class="kicker">Short talk</p>
+        <h2>How laws are made in Thailand</h2>
+        <div class="content">
+          <div class="listen-strip">
+            <div class="task-box">
+              <p class="task-label">Listen and complete</p>
+              <p class="task-line">Copy the chart. Then fill each gap.</p>
+            </div>
+            <div class="audio-row">
+              <p class="audio-label">Listen</p>
+              <audio controls preload="metadata" src="audio/laws.mp3" aria-label="How laws are made in Thailand, read by Helen Mirren"></audio>
+            </div>
+          </div>
+          <div class="law-flow">
+            <div class="law-step">
+              <span class="law-num">1</span>
+              <div class="law-bubble">
+                <p class="law-label">Petition</p>
+                <p class="law-sentence">At least ten <span class="gap"></span> voters sign a petition.</p>
+              </div>
+            </div>
+            <div class="law-step">
+              <span class="law-num">2</span>
+              <div class="law-bubble">
+                <p class="law-label">Lower house</p>
+                <p class="law-sentence">The lower house is called the House of <span class="gap"></span>.</p>
+              </div>
+            </div>
+            <div class="law-step">
+              <span class="law-num">3</span>
+              <div class="law-bubble">
+                <p class="law-label">Bill</p>
+                <p class="law-sentence">The House <span class="gap"></span> the bill.</p>
+              </div>
+            </div>
+            <div class="law-step">
+              <span class="law-num">4</span>
+              <div class="law-bubble">
+                <p class="law-label">Senate</p>
+                <p class="law-sentence">The Senate has sixty <span class="gap"></span> to review the bill.</p>
+              </div>
+            </div>
+            <div class="law-step">
+              <span class="law-num">5</span>
+              <div class="law-bubble">
+                <p class="law-label">Revisions</p>
+                <p class="law-sentence">A joint <span class="gap"></span> settles the final text.</p>
+              </div>
+            </div>
+            <div class="law-step">
+              <span class="law-num">6</span>
+              <div class="law-bubble">
+                <p class="law-label">King</p>
+                <p class="law-sentence">The King <span class="gap"></span> the bill, and it becomes law.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="footnote">Source: Parliament of Thailand, legislative process.</p>
+      </section>
+
+      <!-- 10. The dictation answer key -->
+      <section id="dictation-answers">
+        <h2>Dictation answers</h2>
+        <div class="content">
+          <div class="answer-row">
+            <p class="answer-num">1</p>
+            <p class="answer-text">At least ten <span class="fragment answer-word" data-fragment-index="0">thousand</span> voters sign a petition.</p>
+          </div>
+          <div class="answer-row">
+            <p class="answer-num">2</p>
+            <p class="answer-text">The lower house is called the House of <span class="fragment answer-word" data-fragment-index="1">Representatives</span>.</p>
+          </div>
+          <div class="answer-row">
+            <p class="answer-num">3</p>
+            <p class="answer-text">The House <span class="fragment answer-word" data-fragment-index="2">considers</span> the bill.</p>
+          </div>
+          <div class="answer-row">
+            <p class="answer-num">4</p>
+            <p class="answer-text">The Senate has sixty <span class="fragment answer-word" data-fragment-index="3">days</span> to review the bill.</p>
+          </div>
+          <div class="answer-row">
+            <p class="answer-num">5</p>
+            <p class="answer-text">A joint <span class="fragment answer-word" data-fragment-index="4">committee</span> settles the final text.</p>
+          </div>
+          <div class="answer-row">
+            <p class="answer-num">6</p>
+            <p class="answer-text">The King <span class="fragment answer-word" data-fragment-index="5">signs</span> the bill, and it becomes law.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. The segue to the win -->
+      <section id="big-beautiful-law" class="break" data-state="is-break" data-background-color="#98444A" data-transition="zoom">
+        <h2>A Big Beautiful Law</h2>
+      </section>
+
+      <!-- 11. The campaigners' win -->
+      <section id="win">
+        <h2>A big win</h2>
+        <div class="content">
+          <div class="win-grid">
+            <div class="win-photo">
+              <img src="img/weenarin.jpg" alt="Portrait of Weenarin Lulitanonda, co-founder of the Thailand Clean Air Network.">
+              <p>Weenarin Lulitanonda</p>
+            </div>
+            <div class="win-facts">
+              <div class="win-group">
+                <p class="win-label">Who she is</p>
+                <ul>
+                  <li>Co-founder of the Thailand Clean Air Network.</li>
+                  <li>A former World Bank economist.</li>
+                </ul>
+              </div>
+              <div class="win-group">
+                <p class="win-label">Her network</p>
+                <ul>
+                  <li>A citizen-led group of volunteers and experts.</li>
+                  <li>It organised protests and went to debates in Parliament.</li>
+                </ul>
+              </div>
+              <div class="win-group">
+                <ul>
+                  <li>It passed both houses in November 2026.</li>
+                  <li>It sets a right to clean air, a Clean Air Fund, and fines.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="footnote">Sources: Thailand Clean Air Network; The Guardian, 9 Dec 2026; The Nation, 30 Nov 2026.</p>
+      </section>
+
+      <!-- 12. The main listening task -->
+      <section id="main-listen">
+        <p class="kicker">Main listening</p>
+        <h2>Listen to Weenarin</h2>
+        <div class="content">
+          <p class="talk-brief">You will hear a Cambridge PET Listening Part 3-style talk by Weenarin about how she helped to get the new law passed.</p>
+          <div class="confidence-grid">
+            <div class="confidence-card confidence-card-very">
+              <p class="confidence-label">Very confident?</p>
+              <p class="confidence-line">Do not look at the test paper. Take notes and see if you can fill in the gaps afterwards.</p>
+            </div>
+            <div class="confidence-card">
+              <p class="confidence-label">Average confidence?</p>
+              <p class="confidence-line">Fill in the gaps as you listen.</p>
+            </div>
+            <div class="confidence-card">
+              <p class="confidence-label">Nervous?</p>
+              <p class="confidence-line">Read the transcript as you listen, and then fill in the gaps.</p>
+            </div>
+          </div>
+          <div class="task-box">
+            <p class="task-label">Listen</p>
+            <p class="task-line">As you listen, complete the gaps in questions 14&ndash;19.</p>
+          </div>
+          <div class="audio-row">
+            <p class="audio-label">Weenarin Lulitanonda</p>
+            <audio id="weenarin-tape" controls preload="metadata" src="audio/weenarin.mp3" data-start="35" aria-label="Weenarin Lulitanonda talking about how the clean air law was passed"></audio>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. Answers, revealed one word at a time -->
+      <section id="answers">
+        <h2>Answers</h2>
+        <div class="content">
+          <div class="answer-row answer-row-single">
+            <p class="answer-text">Weenarin lived in (14) <span class="answer-gap"><span class="fragment answer-word" data-fragment-index="0">New Zealand</span></span> before 2018.</p>
+          </div>
+          <div class="answer-row answer-row-single">
+            <p class="answer-text">The network had (15) <span class="answer-gap"><span class="fragment answer-word" data-fragment-index="1">eight</span></span> volunteers at the start.</p>
+          </div>
+          <div class="answer-row answer-row-single">
+            <p class="answer-text">In the end, the campaign collected more than (16) <span class="answer-gap"><span class="fragment answer-word" data-fragment-index="2">22,000</span></span> signatures.</p>
+          </div>
+          <div class="answer-row answer-row-single">
+            <p class="answer-text">The government&rsquo;s seven bills included (17) <span class="answer-gap"><span class="fragment answer-word" data-fragment-index="3">six</span></span> from other groups.</p>
+          </div>
+          <div class="answer-row answer-row-single">
+            <p class="answer-text">The new government let the bill continue in (18) <span class="answer-gap"><span class="fragment answer-word" data-fragment-index="4">May</span></span> 2026.</p>
+          </div>
+          <div class="answer-row answer-row-single">
+            <p class="answer-text">In the Senate, (19) <span class="answer-gap"><span class="fragment answer-word" data-fragment-index="5">136</span></span> voted for the bill.</p>
+          </div>
+        </div>
+        <p class="footnote">Audio script: how a clean air law was passed, PET Listening Part 3.</p>
+      </section>
+
+      <!-- 14. The turn to the class -->
+      <section id="your-turn" class="break" data-state="is-break" data-background-color="#98444A" data-transition="zoom">
+        <h2>Your turn</h2>
+      </section>
+
+      <!-- 15. The final question -->
+      <section id="what-think">
+        <h2>What do you think?</h2>
+        <div class="content">
+          <div class="what-grid">
+            <div class="think-copy">
+              <div class="quote-card quote-card-key">
+                <p>In her talk, Weenarin said she was told that &ldquo;many people would try to stop [her]&rdquo; from getting a clean air law passed.</p>
+              </div>
+              <p class="think-question">Which people? Why would they want to stop her?</p>
+            </div>
+            <figure class="think-image">
+              <img src="img/resistance.jpg" alt="A watercolour illustration of four visually distinct Thai business executives — two women and two men — in a boardroom. Through the large window behind them are an oil refinery with storage tanks and a corn field with a tractor.">
+            </figure>
+          </div>
+          <div class="task-box">
+            <p class="task-label">Write</p>
+            <p class="task-line">Use Position &ndash; Reason &ndash; Example &ndash; Position to explain your ideas. Try to write at least 70 words.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="vendor/reveal/reveal.js"></script>
+  <script src="vendor/reveal-plugins/chart/plugin.js"></script>
+  <!-- Countdown timers. Inert unless the deck contains a .timer element, so it
+       costs a deck that uses none nothing but the request. See references/timers.md. -->
+  <script src="vendor/timer/timer.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0,
+      controls: true,
+      progress: true,
+      slideNumber: false,
+      hash: true,
+      transition: 'slide',
+      center: false,
+      plugins: [ RevealChart ],
+      chart: {
+        defaults: Object.assign({
+          color: 'rgba(0, 0, 0, 0.8)',
+          borderColor: 'rgba(0, 0, 0, 0.8)',
+          devicePixelRatio: 2
+        }, window.location.search.includes('export') ? { animation: false } : {})
+      }
+    });
+  </script>
+  <script>
+    (function () {
+      var tape = document.getElementById("weenarin-tape");
+      if (!tape) return;
+      var startAt = 35;
+      var pending = true;
+      function seekToStart() {
+        if (!pending || tape.readyState < 1) return;
+        pending = false;
+        tape.currentTime = startAt;
+      }
+      tape.addEventListener("loadedmetadata", seekToStart);
+      tape.addEventListener("canplay", seekToStart);
+      tape.addEventListener("play", seekToStart);
+    }());
+  </script>
+</body>
+</html>

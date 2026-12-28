@@ -1,0 +1,653 @@
+/* ============================================================
+   DECK-ONLY COMPONENTS — M3-060127-LISTENING
+
+   Every rule is prefixed `.reveal`, because styles.css sets
+   `.reveal p, .reveal li { font-size: 24pt }`.
+   Type ladder: 24, 30, 36, 56. Citations may sit at 18.
+   ============================================================ */
+
+/* ---------- 1. The cover, under the banner ---------- */
+.reveal #cover {
+  padding: 0 !important;
+}
+.reveal #cover .cover-plate {
+  position: absolute;
+  inset: 0;
+}
+.reveal #cover .cover-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.reveal #cover .caption-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 60px 24px 60px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 248, 247, 0) 0%,
+    rgba(255, 248, 247, 0.86) 18%,
+    rgba(255, 248, 247, 0.97) 34%,
+    rgba(255, 248, 247, 0.97) 100%
+  );
+}
+.reveal #cover h1 {
+  margin: 0;
+  font-size: 56pt;
+  line-height: 1.05;
+  color: var(--accent-text-color);
+}
+.reveal #cover .cover-kicker {
+  display: block;
+  margin: 0 0 10px 0;
+  font-family: var(--body-font);
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--maroon-40);
+}
+.reveal #cover .caption-band p {
+  margin: 8px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.15;
+  color: var(--text-color);
+}
+
+/* ---------- 2. Section kicker and agenda ---------- */
+.reveal .kicker {
+  margin: 0 0 8px 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--info-text-color);
+}
+.reveal .slides section > .content {
+  justify-content: center;
+}
+.reveal .agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+.reveal .agenda-item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+}
+.reveal .agenda-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--maroon-95);
+  color: var(--accent-text-color);
+  font-size: 30pt;
+  line-height: 1;
+}
+.reveal .agenda-item p {
+  margin: 0;
+  font-size: 30pt;
+  line-height: 1.15;
+}
+
+/* ---------- 3. Think–Pair and its clock ---------- */
+.reveal .think-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  gap: 30px;
+  align-items: start;
+}
+.reveal .think-left .task-box {
+  margin-top: 0;
+}
+.reveal .area-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.reveal .area-card {
+  padding: 12px 16px;
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+}
+.reveal .area-card p {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.reveal .area-card i {
+  margin-right: 10px;
+  color: var(--info-text-color);
+}
+.reveal .timer-panel {
+  padding: 18px 20px;
+  background: var(--blue-95);
+  border: 1px solid var(--card-border);
+  border-top: 5px solid var(--secondary-color);
+  border-radius: var(--box-radius);
+}
+
+/* ---------- 4. A box for every slide where the class acts ---------- */
+.reveal .task-box {
+  margin-top: 16px;
+  padding: 14px 24px 16px 24px;
+  background: var(--maroon-95);
+  border: 1px solid var(--card-border);
+  border-left: 6px solid var(--primary-color);
+  border-radius: var(--box-radius);
+}
+.reveal .task-label {
+  margin: 0 0 8px 0;
+  font-size: 24pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text-color);
+}
+.reveal .task-line {
+  margin: 0 0 6px 0;
+  font-size: 24pt;
+  line-height: 1.2;
+}
+.reveal .task-line:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 5. The mortality numbers ---------- */
+.reveal .stat-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 22px;
+  margin-top: 12px;
+}
+.reveal .stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 28px;
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+}
+.reveal .stat-card-primary {
+  background: var(--maroon-95);
+  border-top: 5px solid var(--primary-color);
+}
+.reveal .stat-number {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 56pt;
+  line-height: 1;
+  color: var(--text-color);
+}
+.reveal .stat-label {
+  margin: 10px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.18;
+}
+
+/* ---------- 6. The six pollutants ---------- */
+.reveal .pollutant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+.reveal .pollutant-card {
+  padding: 14px 18px;
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-top: 4px solid var(--neutral-90);
+  border-radius: var(--box-radius);
+}
+.reveal .pollutant-card-primary {
+  background: var(--maroon-95);
+  border-top-color: var(--primary-color);
+}
+.reveal .pollutant-name {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 30pt;
+  line-height: 1.1;
+  color: var(--text-color);
+}
+.reveal .pollutant-line {
+  margin: 6px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.15;
+}
+
+/* ---------- 7. Country comparison ---------- */
+.reveal .compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 30px;
+  align-items: start;
+  margin-top: 8px;
+}
+.reveal .compare-chart {
+  margin-top: 2px;
+}
+.reveal .compare-caption {
+  margin: 0 0 8px 0;
+  font-size: 24pt;
+  line-height: 1.15;
+  color: var(--muted-color);
+}
+.reveal .compare-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) 74px;
+  gap: 14px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line-color);
+}
+.reveal .compare-row-th {
+  background: var(--maroon-95);
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: var(--box-radius);
+}
+.reveal .compare-name {
+  font-size: 24pt;
+  line-height: 1.1;
+}
+.reveal .compare-track {
+  height: 20px;
+  overflow: hidden;
+  background: var(--neutral-90);
+  border-radius: 10px;
+}
+.reveal .compare-bar {
+  height: 100%;
+  background: var(--blue-40);
+  border-radius: 10px;
+}
+.reveal .compare-row-th .compare-bar {
+  background: var(--primary-color);
+}
+.reveal .compare-value {
+  margin: 0;
+  text-align: right;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.reveal .compare-callout {
+  padding: 20px 22px;
+  background: var(--maroon-95);
+  border: 1px solid var(--card-border);
+  border-top: 5px solid var(--primary-color);
+  border-radius: var(--box-radius);
+}
+.reveal .compare-big {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 56pt;
+  line-height: 1;
+  color: var(--accent-text-color);
+}
+.reveal .compare-big-label {
+  margin: 8px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.18;
+}
+.reveal .compare-rank {
+  margin: 18px 0 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--card-border);
+  font-size: 24pt;
+  line-height: 1.18;
+}
+
+/* ---------- 8. Causes of the pollution ---------- */
+.reveal .cause-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 10px;
+}
+.reveal .cause-card {
+  padding: 12px 20px;
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-left: 5px solid var(--primary-color);
+  border-radius: var(--box-radius);
+}
+.reveal .cause-head {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-text-color);
+}
+.reveal .cause-line {
+  margin: 4px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.15;
+}
+
+/* ---------- 9. Weenarin, and the bill ---------- */
+.reveal .win-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 8px;
+}
+.reveal .win-photo img {
+  display: block;
+  width: 300px;
+  height: 269px;
+  object-fit: cover;
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+}
+.reveal .win-photo p {
+  margin: 8px 0 0 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.reveal .win-group {
+  margin-bottom: 6px;
+}
+.reveal .win-label {
+  margin: 0 0 3px 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text-color);
+}
+.reveal .win-group ul {
+  margin: 0;
+}
+.reveal .win-group li {
+  margin-bottom: 2px;
+  font-size: 24pt;
+  line-height: 1.1;
+}
+.reveal .win-status {
+  margin: 8px 0 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--card-border);
+  font-size: 24pt;
+  line-height: 1.15;
+  color: var(--muted-color);
+}
+
+/* ---------- 10. The break ---------- */
+.reveal .slides section.break {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 0 !important;
+  text-align: center;
+  background: var(--primary-color);
+}
+.reveal .slides section.break h2 {
+  margin: 0;
+  font-size: 56pt;
+  line-height: 1.12;
+  color: #FFFFFF;
+}
+.reveal-viewport.is-break {
+  background-color: var(--primary-color);
+}
+
+/* ---------- 11. The law-making flowchart ---------- */
+.reveal .law-flow {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  margin-top: 4px;
+}
+.reveal .law-flow::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 20px;
+  width: 2px;
+  background: var(--line-color);
+}
+.reveal .law-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  z-index: 1;
+}
+.reveal .law-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #FFFFFF;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1;
+}
+.reveal .law-bubble {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 5px 22px;
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+}
+.reveal .law-label {
+  flex: none;
+  width: 160px;
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--accent-text-color);
+}
+.reveal .law-sentence {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.15;
+}
+.reveal .gap {
+  display: inline-block;
+  width: 4em;
+  border-bottom: 3px solid var(--text-color);
+  vertical-align: baseline;
+}
+
+/* ---------- 12. The dictation player ---------- */
+.reveal .audio-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 10px 0;
+}
+.reveal .audio-label {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--info-text-color);
+}
+.reveal .audio-row audio {
+  width: 100%;
+  max-width: 760px;
+}
+
+.reveal .listen-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 2px;
+}
+.reveal .listen-strip .task-box,
+.reveal .listen-strip .audio-row {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* ---------- 13. The main listening task ---------- */
+.reveal .talk-brief {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.2;
+}
+.reveal #main-listen > .content {
+  padding-top: 16px;
+  padding-bottom: 18px;
+}
+.reveal .confidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 8px;
+}
+.reveal .confidence-card {
+  padding: 12px 18px;
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-top: 4px solid var(--neutral-90);
+  border-radius: var(--box-radius);
+}
+.reveal .confidence-card-very {
+  border-top-color: var(--primary-color);
+}
+.reveal .confidence-label {
+  margin: 0 0 4px 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--accent-text-color);
+}
+.reveal .confidence-line {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.15;
+}
+.reveal #main-listen .task-box {
+  margin-top: 8px;
+}
+.reveal #main-listen .audio-row {
+  margin-bottom: 0;
+}
+
+/* ---------- 14. Answer paragraphs and clickthroughs ---------- */
+.reveal .answer-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-top: 1px solid var(--line-color);
+}
+.reveal .answer-row-single {
+  grid-template-columns: 1fr;
+}
+.reveal .answer-row:last-child {
+  border-bottom: 1px solid var(--line-color);
+}
+.reveal .answer-num {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--accent-text-color);
+}
+.reveal .answer-text {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.2;
+}
+.reveal .answer-word {
+  font-weight: 600;
+  color: var(--accent-text-color);
+}
+.reveal .answer-gap {
+  display: inline-block;
+  min-width: 7em;
+  border-bottom: 3px dotted var(--text-color);
+  text-align: center;
+  line-height: 1.05;
+}
+
+/* ---------- 15. The writing prompt ---------- */
+.reveal .quote-card {
+  padding: 14px 22px;
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+}
+.reveal .quote-card-key {
+  background: var(--maroon-95);
+  border-left: 5px solid var(--primary-color);
+}
+.reveal .quote-card p {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.22;
+}
+.reveal .think-question {
+  margin: 14px 0 0 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 30pt;
+  line-height: 1.15;
+  color: var(--accent-text-color);
+}
+
+/* The prompt and its hint sit side by side; the writing task closes the slide. */
+.reveal .what-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 490px;
+  gap: 30px;
+  align-items: start;
+}
+.reveal .think-image {
+  margin: 0;
+}
+.reveal .think-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+}
+.reveal #what-think .task-box {
+  margin-top: 14px;
+}
