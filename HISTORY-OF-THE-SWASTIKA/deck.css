@@ -1,0 +1,433 @@
+/* ============================================================
+   DECK-ONLY COMPONENTS — HISTORY-OF-THE-SWASTIKA
+
+   styles.css is the scaffold's base plate. Everything a slide needs
+   beyond it lives here, linked after styles.css.
+
+   Type ladder: 18 · 24 · 30 · 36 · 48 · 56.
+   18 is the label / citation / part-of-speech role only.
+   ============================================================ */
+
+/* ---------- 1. The splash and title: one photograph, two passes ----------
+   The splash is blank until the photograph arrives. Both slides read the same
+   file, so replacing img/title.jpg fills both. The title's two gradients keep
+   white type readable over a picture of any brightness. */
+.reveal #splash,
+.reveal #title {
+  padding: 0 !important;
+  background-color: #110D0D;
+  background-image: url("img/title.jpg");
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+.reveal #title {
+  background-image:
+    linear-gradient(to top, rgba(17, 13, 13, 0.96) 0%, rgba(17, 13, 13, 0.72) 38%, rgba(17, 13, 13, 0.16) 78%, rgba(17, 13, 13, 0.06) 100%),
+    linear-gradient(to right, rgba(17, 13, 13, 0.52) 0%, rgba(17, 13, 13, 0.08) 62%, rgba(17, 13, 13, 0) 100%),
+    url("img/title.jpg");
+}
+.reveal .title-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px 60px 54px 60px;
+}
+.reveal .title-kicker {
+  margin: 0 0 14px 0;
+  font-family: var(--body-font);
+  font-size: 18pt;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--maroon-80);
+}
+.reveal #title h1 {
+  margin: 0;
+  max-width: 1000px;
+  font-size: 56pt;
+  line-height: 1.05;
+  color: var(--maroon-100);
+}
+.reveal .title-sub {
+  margin: 18px 0 0 0;
+  max-width: 880px;
+  font-size: 30pt;
+  line-height: 1.18;
+  color: var(--maroon-90);
+}
+
+/* ---------- 2. The transition slide ---------- */
+.reveal .slides section.break {
+  background: var(--maroon-30);
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center;
+  padding: 40px 60px 60px 60px !important;
+}
+.reveal .slides section.break h2 {
+  margin: 0;
+  max-width: 1100px;
+  font-size: 56pt;
+  line-height: 1.12;
+  color: #FFFFFF;
+}
+.reveal-viewport.is-break {
+  background-color: var(--maroon-30);
+}
+.reveal .slides section.break .thai-block {
+  display: block;
+  margin-top: 22px;
+  font-family: "Sarabun", "Leelawadee UI", "Tahoma", sans-serif;
+  font-size: 48pt;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--maroon-90);
+}
+.reveal .thai {
+  font-family: "Sarabun", "Leelawadee UI", "Tahoma", sans-serif;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- 3. Section kicker and slide contents ---------- */
+.reveal .kicker {
+  margin: 0 0 10px 0;
+  font-size: 18pt;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--info-text-color);
+}
+.reveal .slides section > .content {
+  justify-content: center;
+}
+
+/* ---------- 4. Today: three questions ---------- */
+.reveal .question-list {
+  margin: 0;
+}
+.reveal .question {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 22px 0;
+  border-top: 1px solid var(--card-border);
+}
+.reveal .question:last-child {
+  border-bottom: 1px solid var(--card-border);
+}
+.reveal .question-num {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 30pt;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--primary-color);
+}
+.reveal .question-text {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 30pt;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--text-color);
+}
+.reveal .question-text.last-question {
+  color: var(--accent-text-color);
+}
+
+/* ---------- 5. My grandfather: story and photo slots ---------- */
+.reveal .grandfather-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 48px;
+  align-items: center;
+}
+.reveal .story p {
+  margin: 0 0 18px 0;
+  font-size: 24pt;
+  line-height: 1.35;
+}
+.reveal .story p:last-child {
+  margin-bottom: 0;
+}
+.reveal .story .story-end {
+  font-weight: 600;
+}
+.reveal .photo-stack {
+  position: relative;
+  height: 430px;
+}
+.reveal .photo-slot,
+.reveal .classroom-photo,
+.reveal .word-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--neutral-20);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+}
+.reveal .photo-slot img,
+.reveal .classroom-photo img,
+.reveal .word-photo img {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.reveal .photo-slot .slot-icon,
+.reveal .classroom-photo .slot-icon,
+.reveal .word-photo .slot-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48pt;
+  line-height: 1;
+  color: var(--neutral-variant-60);
+}
+.reveal .photo-main {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 390px;
+  transform: rotate(2deg);
+}
+.reveal .photo-small {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 170px;
+  height: 200px;
+  border: 6px solid var(--neutral-100);
+  transform: rotate(-4deg);
+  box-shadow: 0 10px 24px rgba(17, 13, 13, 0.24);
+}
+
+/* ---------- 6. The classroom photograph and the claim beneath it ---------- */
+.reveal #classroom {
+  padding: 0 !important;
+}
+.reveal .classroom-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  width: 100%;
+  height: 100%;
+}
+.reveal .classroom-photo {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #110D0D;
+}
+.reveal .classroom-photo img {
+  object-fit: contain;
+}
+.reveal .classroom-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 48px;
+  background: var(--neutral-98);
+}
+.reveal .verdict-line {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 30pt;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--text-color);
+}
+.reveal .verdict-line strong {
+  font-weight: 600;
+  color: var(--accent-text-color);
+}
+.reveal .verdict-line .thai {
+  font-size: 24pt;
+  color: var(--muted-color);
+}
+
+/* ---------- 7. Vocabulary: the house three-stage pattern ----------
+   Say it (the phonemic line) -> Spell it (word and part of speech) ->
+   Use it (a context sentence the class can work the meaning out from).
+   Each stage is one fragment; the stages accumulate into one column. */
+.reveal .word-wrap {
+  width: 100%;
+  max-width: 100%;
+  text-align: left;
+  align-self: center;
+}
+.reveal .word-label {
+  margin: 0 0 6px 0;
+  font-family: var(--body-font);
+  font-size: 18pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+}
+.reveal .phonemic {
+  display: inline-block;
+  margin: 0 0 18px 0;
+  padding: 8px 26px;
+  font-family: "Charis SIL Deck", "Source Sans 3", sans-serif;
+  font-size: 56pt;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--info-text-color);
+  background: var(--blue-95);
+  border: 1px solid var(--blue-70);
+  border-radius: var(--box-radius);
+}
+.reveal .target-word {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin: 0 0 16px 0;
+  font-family: var(--heading-font);
+  font-size: 48pt;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text-color);
+}
+.reveal .word-pos {
+  font-family: var(--body-font);
+  font-size: 18pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+}
+.reveal .word-flag {
+  margin-left: 14px;
+  padding: 3px 10px 2px 10px;
+  font-family: var(--body-font);
+  font-size: 18pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--negative-30);
+  background: var(--negative-90);
+  border: 1px solid var(--negative-40);
+  border-radius: 4px;
+}
+.reveal .vocab-use {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.35;
+}
+.reveal .gap-word {
+  padding: 0 8px;
+  font-weight: 600;
+  color: var(--text-color);
+  background: var(--maroon-95);
+  border: 2px solid var(--maroon-40);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.reveal .word-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 44px;
+  align-items: center;
+  width: 100%;
+}
+.reveal .word-photo {
+  width: 330px;
+  height: 330px;
+}
+.reveal .word-photo img {
+  object-fit: cover;
+}
+.reveal .word-photo .slot-icon {
+  font-size: 48pt;
+}
+
+/* ---------- 8. The final listening slide ---------- */
+.reveal .audio-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 26px;
+}
+.reveal .audio-label {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--info-text-color);
+}
+.reveal .audio-row audio {
+  width: 100%;
+  max-width: 760px;
+}
+
+/* ---------- 9. Tasks, answers and the reading ---------- */
+.reveal .task-box {
+  margin-top: 16px;
+  padding: 14px 24px 16px 24px;
+  background: var(--maroon-95);
+  border: 1px solid var(--card-border);
+  border-left: 6px solid var(--primary-color);
+  border-radius: var(--box-radius);
+}
+.reveal .task-label {
+  margin: 0 0 8px 0;
+  font-size: 18pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text-color);
+}
+.reveal .task-line {
+  margin: 0 0 6px 0;
+  font-size: 24pt;
+  line-height: 1.2;
+}
+.reveal .task-line:last-child {
+  margin-bottom: 0;
+}
+.reveal .cue {
+  margin: 20px 0 0 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent-text-color);
+}
+.reveal .reading-panel {
+  margin-top: 12px;
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+  padding: 22px 28px;
+}
+.reveal .reading-panel p {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.38;
+}
+.reveal .answer-why {
+  margin: 18px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.3;
+  color: var(--text-color);
+}
+.reveal .timer {
+  max-width: 520px;
+  margin-top: 18px;
+}
