@@ -1,0 +1,341 @@
+/* ============================================================
+   DECK-ONLY COMPONENTS — M3-GRAMMAR-MISTAKES
+
+   styles.css is the scaffold's and a re-scaffold overwrites it, so every
+   component this deck invents lives here instead. It is linked AFTER
+   styles.css.
+
+   EVERY RULE IS PREFIXED `.reveal`: `.reveal p, .reveal li { font-size: 24pt }`
+   is (0,1,1) and would beat a bare class at (0,1,0), so an unprefixed
+   `.task-line` would render at body size.
+
+   TYPE LADDER — 24, 30, 36, 48, 56. 18pt is reserved for citations.
+   ============================================================ */
+
+/* ---------- 1. The cover ----------
+   The classroom drawing is full-bleed behind a caption band that fades up out
+   of the bottom of the picture. The band's top edge sits below the blackboard
+   and the students' faces; only desks and the floor dissolve into the paper. */
+.reveal #cover .cover-plate {
+  position: absolute;
+  inset: 0;
+}
+.reveal #cover .cover-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.reveal #cover .caption-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 34px 60px 26px 60px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 248, 247, 0) 0%,
+    rgba(255, 248, 247, 0.86) 22%,
+    rgba(255, 248, 247, 0.97) 40%,
+    rgba(255, 248, 247, 0.97) 100%
+  );
+}
+/* 48pt, not 56: this title measures 1203px at 56pt against 1160px of band, so
+   it wrapped and the band rose to 456 and cut the sign the boy is holding.
+   At 48pt it is 1031px, one line, and the band top drops to 534. */
+.reveal #cover h1 {
+  margin: 0;
+  font-size: 48pt;
+  line-height: 1.05;
+  color: var(--accent-text-color);
+}
+.reveal #cover .caption-band p {
+  margin: 10px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.15;
+  color: var(--text-color);
+}
+
+/* ---------- 2. Break slides ----------
+   56pt on the maroon field, one heading and no sub-line. The field is painted
+   on the viewport too, or a 16:9 slide in a taller window shows cream bands
+   above and below every break. */
+.reveal .slides section.break {
+  background: var(--primary-color);
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center;
+}
+.reveal .slides section.break h2 {
+  margin: 0;
+  font-size: 56pt;
+  line-height: 1.12;
+  color: #FFFFFF;
+}
+.reveal-viewport.is-break {
+  background-color: var(--primary-color);
+}
+
+/* ---------- 3. Numbered step rows ---------- */
+.reveal .step-row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid var(--card-border);
+}
+.reveal .step-row:last-child {
+  border-bottom: 1px solid var(--card-border);
+}
+.reveal .step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: var(--maroon-100);
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1;
+}
+.reveal .step-row p {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.2;
+}
+
+/* ---------- 4. The five errors ----------
+   The count holds its own right-hand column so the eye can run down the
+   numbers without reading the labels. */
+.reveal .error-list {
+  margin-top: 16px;
+}
+.reveal .error-row {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid var(--card-border);
+}
+.reveal .error-row:last-child {
+  border-bottom: 1px solid var(--card-border);
+}
+.reveal .error-row p {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.2;
+}
+.reveal .error-count {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent-text-color);
+  white-space: nowrap;
+}
+
+/* ---------- 5. A box for every slide where the class acts ----------
+   The label names the mode, so nobody reaches for a pen when the task is
+   spoken, or speaks when it is written. */
+.reveal .task-box {
+  margin-top: 16px;
+  padding: 14px 24px 16px 24px;
+  background: var(--maroon-95);
+  border: 1px solid var(--card-border);
+  border-left: 6px solid var(--primary-color);
+  border-radius: var(--box-radius);
+}
+.reveal .task-label {
+  margin: 0 0 8px 0;
+  font-size: 24pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text-color);
+}
+.reveal .task-line {
+  margin: 0 0 6px 0;
+  font-size: 24pt;
+  line-height: 1.2;
+}
+.reveal .task-line:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 6. A solution, before and after ----------
+   The rule sits in the scaffold's own `.beat` (a maroon tint with a left rule).
+   The two columns compare the student's sentence with the corrected one; the
+   right-hand card is a reveal fragment, so the correction is a click away.
+   The columns stretch to one height, so the pair reads as one comparison
+   rather than two cards that happen to sit side by side. */
+.reveal .beat {
+  margin-bottom: 16px;
+}
+.reveal .two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+  align-items: stretch;
+}
+.reveal .two-col + .two-col {
+  margin-top: 12px;
+}
+.reveal .quote-card {
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+  padding: 14px 20px 16px 20px;
+  box-sizing: border-box;
+}
+.reveal .quote-card-key {
+  background: var(--maroon-95);
+  border-left: 5px solid var(--primary-color);
+}
+.reveal .quote-tag {
+  margin: 0;
+  font-size: 24pt;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--muted-color);
+}
+.reveal .quote-say {
+  margin: 6px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.22;
+}
+/* The vendored reset leaves <i> upright because every icon is an <i>; <u> is
+   untouched, but state the underline so it carries an offset clear of the
+   descenders at 24pt. */
+.reveal u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* A punctuation mark inserted by a correction is one glyph, so bold alone
+   barely shows; the accent colour makes it visible against the card. */
+.reveal .fix-mark {
+  color: var(--accent-text-color);
+  font-weight: 600;
+}
+
+/* ---------- 8. Interlanguage — three auto-animated slides ----------
+   The same three cards (data-id l1 / il / l2) and the same idea block
+   (data-id idea) appear on slides 15-17. The moving sizes are the
+   animation: the interlanguage card grows when it fossilises, then the
+   three cards become the Thai, interlanguage and English sentences. */
+.reveal .il-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+.reveal .il-row-power {
+  grid-template-columns: 0.8fr 1.8fr 0.8fr;
+}
+.reveal .il-row-thai {
+  grid-template-columns: 1.8fr 0.8fr 0.8fr;
+}
+.reveal .il-row-english {
+  grid-template-columns: 0.8fr 0.8fr 1.8fr;
+}
+.reveal .il-card {
+  background: var(--neutral-96);
+  border: 1px solid var(--card-border);
+  border-radius: var(--box-radius);
+  padding: 14px 20px 16px 20px;
+  box-sizing: border-box;
+}
+.reveal .il-card-key {
+  background: var(--maroon-95);
+  border-left: 6px solid var(--primary-color);
+}
+.reveal .il-label {
+  margin: 0 0 8px 0;
+  font-size: 24pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text-color);
+}
+.reveal .il-line {
+  margin: 0;
+  font-size: 24pt;
+  line-height: 1.2;
+}
+.reveal .il-note {
+  margin: 6px 0 0 0;
+  font-size: 24pt;
+  line-height: 1.2;
+  color: var(--muted-color);
+}
+.reveal .thai {
+  font-family: "Sarabun", "Leelawadee UI", "Tahoma", sans-serif;
+  font-weight: 600;
+}
+
+/* ---------- 9. The interlanguage bridge ---------- */
+.reveal #il-bridge .plate {
+  position: absolute;
+  inset: 0;
+}
+.reveal #il-bridge .plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* ---------- 10. A cue asks before the answer arrives ---------- */
+.reveal .cue {
+  margin: 20px 0 0 0;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent-text-color);
+}
+.reveal #groups .cue {
+  margin-top: 12px;
+}
+
+/* ---------- 11. Notation on the there is / there are examples ----------
+   The two boxes are marked in the markup. The arrow is drawn by a small
+   script after layout, from the noun box back to the verb box, because its
+   endpoints are the real text positions and must survive editing. */
+.reveal .agree {
+  position: relative;
+  padding-bottom: 48px;
+}
+.reveal .agree-compact {
+  padding-bottom: 34px;
+}
+.reveal .agree-box {
+  display: inline-block;
+  border: 2px solid var(--primary-color);
+  border-radius: 6px;
+  padding: 0 8px;
+  background: var(--maroon-95);
+  line-height: 1.15;
+}
+.reveal .agree-arrow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--primary-color);
+}
+
+/* ---------- 7. Content sits centred ---------- */
+.reveal .slides section > .content {
+  justify-content: center;
+}
